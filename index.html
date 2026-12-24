@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <title>My Finance</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <h2>◈ My Finance</h2>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#transactions">Transactions</a>
+      <a href="#budget">Budget</a>
+    </nav>
+    <p class="side-footer">PERSONAL FINANCE · PLN</p>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1>Overview</h1>
+        <p class="muted">Manage your money in one place.</p>
+      </div>
+      <button class="primary" id="add-btn">+ Add transaction</button>
+    </header>
+
+    <section class="summary">
+      <article class="card balance-card">
+        <p>Total balance</p>
+        <h2 id="balance">0.00 zł</h2>
+      </article>
+      <article class="card">
+        <p>Total income</p>
+        <h2 id="income">0.00 zł</h2>
+      </article>
+      <article class="card">
+        <p>Total expenses</p>
+        <h2 id="expenses">0.00 zł</h2>
+      </article>
+    </section>
+
+    <section class="middle">
+      <article class="card" id="budget">
+        <div class="section-heading">
+          <h3>Monthly Budget</h3>
+          <button class="text-btn" id="edit-budget">Edit</button>
+        </div>
+        <p>Spent: <strong id="spent">0 zł</strong></p>
+        <div class="progress">
+          <div id="progress-bar"></div>
+        </div>
+        <div class="budget-info">
+          <span id="budget-percent">0% used</span>
+          <strong id="remaining">3000 zł remaining</strong>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Spending by Category</h3>
+        <div class="chart-container">
+          <div id="chart" class="chart">
+            <div class="chart-center">
+              <strong id="chart-total">0 zł</strong>
+              <span>Spent</span>
+            </div>
+          </div>
+          <div id="legend"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card history" id="transactions">
+      <div class="section-heading">
+        <h3>Recent Transactions</h3>
+        <input id="search" placeholder="Search...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Your data is saved locally in this browser.</span>
+      <button id="export">Export CSV</button>
+    </footer>
+  </main>
+</div>
+
+<dialog id="transaction-modal">
+  <form id="transaction-form">
+    <h2 id="modal-title">Add Transaction</h2>
+
+    <label>Description
+      <input id="description" required maxlength="60" placeholder="e.g. Groceries">
+    </label>
+
+    <label>Amount (PLN)
+      <input id="amount" type="number" min="0.01" step="0.01" required>
+    </label>
+
+    <label>Type
+      <select id="type">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+    </label>
+
+    <label>Category
+      <select id="category"></select>
+    </label>
+
+    <label>Date
+      <input id="date" type="date" required>
+    </label>
+
+    <div class="modal-actions">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+    <p id="error"></p>
+  </form>
+</dialog>
+
+<dialog id="budget-modal">
+  <form id="budget-form">
+    <h2>Monthly Budget</h2>
+    <label>Budget (PLN)
+      <input id="budget-input" type="number" min="0" step="0.01" required>
+    </label>
+    <div class="modal-actions">
+      <button type="button" id="budget-cancel">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
